@@ -1,0 +1,18 @@
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "command": ".claude/hooks/sync-i18n.sh",
+        "description": "Sync i18n strings to web after editing shared/i18n/strings.json"
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "command": ".claude/hooks/pii-guard.sh",
+        "description": "Block writes containing unmasked 12-digit Aadhaar numbers"
+      }
+    ]
+  }
+}
